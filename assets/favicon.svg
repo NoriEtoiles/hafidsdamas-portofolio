@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<!-- Ikon tab: tile kaca terang dengan huruf H (Big Shoulders Display 900, OFL). Satu versi untuk tab terang dan gelap. -->
+<style>
+.t0{stop-color:#fff;stop-opacity:.95}.t1{stop-color:#C4CBD8;stop-opacity:.55}.sh0{stop-color:#fff;stop-opacity:.9}.sh1{stop-color:#fff;stop-opacity:0}
+.b{stroke:#1B1A17;stroke-opacity:.28}.i{stroke:#fff;stroke-opacity:.9}.h{fill:#111318}
+</style>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop class="t0" offset="0"/><stop class="t1" offset="1"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop class="sh0" offset="0"/><stop class="sh1" offset=".45"/></linearGradient>
+</defs>
+<rect x="2" y="2" width="60" height="60" rx="16" fill="url(#g)"/>
+<rect x="2" y="2" width="60" height="60" rx="16" fill="url(#s)"/>
+<rect x="2.5" y="2.5" width="59" height="59" rx="15.5" fill="none" class="b" stroke-width="1"/>
+<rect x="4" y="4" width="56" height="56" rx="14" fill="none" class="i" stroke-width="1.2"/>
+<path transform="translate(21.694 49) scale(0.02125 -0.02125)" d="M80 0V1600H380V946H590V1600H890V0H590V682H380V0Z" class="h"/>
+</svg>

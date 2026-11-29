@@ -1,6 +1,6 @@
 # DESIGN.md — Portofolio damas.my.id
 
-Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-11-24.
+Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-11-29.
 
 Catatan 2026-11-24: pemilik menyetujui board "Versi 4" (desktop) dan empat board HP. Versi 4 menggantikan Versi 3 sebagai sumber kebenaran. Pada hari yang sama pemilik menyetujui tiga perbaikan kontras di bagian 3.4 (board "Versi 4c"), yang kini sudah menjadi isi Versi 4 dan board HP.
 
@@ -205,7 +205,7 @@ Satu `<header>` sticky (`top: 16px`, `z-index: 20`, lebar maksimum 1240 px, padd
 
 ### 7.3 Bahan kaca
 
-`backdrop-filter: blur(20px) saturate(1.7)`, latar `--glass`, garis tepi 1 px `--glassB`, bayangan dalam `inset 0 1px 1px --glassHi`, bayangan luar `0 10px 30px --shadow`, ditambah lapisan kilap diagonal 135 derajat dari `--sheen` ke transparan pada 45%. Kaca hanya dipakai di navbar. Alasan tertulis: pemilik meminta bahan kaca (ide 2026-11-18) agar konten yang lewat di belakang navbar tetap terlihat, dan kaca menandai perubahan bentuk dari kapsul menjadi bagian-bagian. Kaca tidak boleh meluas ke elemen lain.
+`backdrop-filter: blur(20px) saturate(1.7)`, latar `--glass`, garis tepi 1 px `--glassB`, bayangan dalam `inset 0 1px 1px --glassHi`, bayangan luar `0 10px 30px --shadow`, ditambah lapisan kilap diagonal 135 derajat dari `--sheen` ke transparan pada 45%. Di halaman, kaca hanya dipakai di navbar; satu-satunya pemakaian di luar halaman adalah ikon tab yang meniru rupa kaca (bagian 16). Alasan tertulis: pemilik meminta bahan kaca (ide 2026-11-18) agar konten yang lewat di belakang navbar tetap terlihat, dan kaca menandai perubahan bentuk dari kapsul menjadi bagian-bagian. Kaca tidak boleh meluas ke elemen lain.
 
 ### 7.4 Sorotan section aktif
 
@@ -332,9 +332,9 @@ Di board, preferensi dibaca saat pemuatan. Situs asli sebaiknya juga mendengarka
 
 | Pola yang berpotensi dianggap slop | Keputusan |
 |---|---|
-| Glassmorphism | Hanya navbar. Alasan di 7.3. |
+| Glassmorphism | Di halaman hanya navbar (alasan di 7.3). Ikon tab dan ikon layar utama meniru kaca dengan gradasi tonal atas permintaan pemilik, agar ikon terbaca sebagai satu keluarga dengan navbar (bagian 16). |
 | Bentuk pil | Hanya bagian navbar. Alasan di bagian 6. |
-| Gradasi | Dua pemakaian: latar `--g1` ke `--bg` pada 900 px pertama (tonal, untuk kedalaman hero) dan teks "ITSC" dari `--i1` ke `--i2` (satu-satunya tempat emas dipakai sebagai teks identitas, atas permintaan pemilik pada 2026-11-17). Tidak ada gradasi biru-ungu atau pelangi. Ujung `--i2` masih bermasalah kontras (3.4). |
+| Gradasi | Dua pemakaian: latar `--g1` ke `--bg` pada 900 px pertama (tonal, untuk kedalaman hero) dan teks "ITSC" dari `--i1` ke `--i2` (satu-satunya tempat emas dipakai sebagai teks identitas, atas permintaan pemilik pada 2026-11-17). Ikon (bagian 16) memakai gradasi tonal putih ke abu muda untuk meniru kaca. Tidak ada gradasi biru-ungu atau pelangi. Ujung `--i2` masih bermasalah kontras (3.4). |
 | Bayangan dan glow | Bayangan hanya pada kaca navbar. Glow hanya pada nama "Hafids" di footer (bagian 9c), satu elemen, dengan alasan tertulis. Kartu tidak berbayangan. |
 | Latar grid atau titik | Tidak ada grid atau titik. Versi 4 menambah latar kontur topografi dengan alasan tertulis di bagian 9b (selaras dengan benang latar, diminta pemilik). |
 | Font default | Tidak dipakai. Big Shoulders Display dan Familjen Grotesk dipilih untuk karakter, bukan default. |
@@ -382,3 +382,30 @@ Keterbatasan usulan:
 - Pengujian 2026-11-19 (Chromium tanpa kepala, font asli dipasang lokal untuk uji): tidak ada scroll horizontal pada lebar 320, 360, dan 390 px. Nama hero tiga baris di 390 px. Menu terbuka dan tertutup lewat tombol, Escape (fokus kembali ke tombol), ketuk selubung, dan ketuk tautan (menggulir ke Karya dan Kontak, label dan penanda aktif ikut berubah). Tautan panel tidak ikut urutan Tab saat panel tertutup. Tombol tema mengganti tema. Tombol "Salin email" menampilkan "Gagal menyalin" saat clipboard tidak diizinkan, tanpa galat konsol.
 - Belum diuji: jalur sukses tombol "Salin email", perangkat sentuh nyata, Safari dan Firefox, zoom 200%, mode reduced motion, dan kontras teks navbar di atas latar terburuk.
 - Tinggi nyata `hp-panjang` di 390 px adalah 5223 px (bingkai di kanvas 5260 px). Di 320 px tingginya 5452 px.
+
+## 16. Ikon, gambar bagikan, dan warna bilah peramban (potongan 4.10, 2026-11-29)
+
+Arah dipilih pemilik pada 2026-11-26 (gambar bagikan versi gelap, ikon tab berupa tile kaca transparan dengan huruf H hitam polos). Mockup ikon (16, 32, dan 180 px) disetujui pemilik pada 2026-11-29. Mockup ikon dibuat di luar kanvas dan tidak disimpan di repo.
+
+### 16.1 Ikon tab (`assets/favicon.svg`, `assets/favicon-32.png`)
+
+- Bidang 64 x 64 dengan tile 60 x 60 (jarak 2), radius 16.
+- Isian kaca: gradasi diagonal dari putih (opasitas 0,95) ke `#C4CBD8` (opasitas 0,55), ditambah kilap diagonal putih dari opasitas 0,9 ke 0 pada 45%.
+- Garis tepi luar 1 satuan `#1B1A17` (opasitas 0,28) dan garis dalam 1,2 satuan putih (opasitas 0,9).
+- Huruf H dari Big Shoulders Display 900 sebagai path, warna `#111318`. Bentuknya sama persis dengan huruf pada berkas font di repo.
+- Satu versi untuk tab terang dan gelap. Tidak ada `prefers-color-scheme` di dalam berkas.
+- PNG 32 x 32 transparan adalah hasil render SVG yang sama, sebagai cadangan.
+- Nilai warna ikon tertulis di dalam berkas ikon karena berkas gambar tidak bisa membaca token CSS. Tidak ada token baru di `css/tokens.css`.
+- Kontras huruf H terhadap kaca di sekitarnya, diukur dari piksel PNG 32 yang ditempel pada latar tab: terendah 12,89:1 pada latar terang yang diuji (`#FFFFFF`, `#DEE1E6`) dan 5,58:1 pada latar gelap yang diuji (`#202124`, `#35363A`, `#3C3C3C`).
+
+### 16.2 Ikon layar utama (`assets/apple-touch-icon.png`)
+
+PNG 180 x 180 tanpa transparansi, karena iOS mengisi bagian transparan dengan hitam dan membulatkan sudutnya sendiri. Bedanya dari ikon tab: bidang penuh tanpa sudut membulat dan tanpa garis luar gelap, dasar `#FAF7F0` di bawah gradasi kaca yang sama, dan garis dalam putih beradius 11,4 satuan (bidang 60 satuan) agar sejajar dengan sudut bulatan iOS.
+
+### 16.3 Gambar bagikan (`assets/og-image.png`)
+
+PNG 1200 x 630, salinan persis mockup versi gelap yang dipilih pemilik: nama lengkap, "Front-end web developer", garis aksen perak, `damas.my.id`, dan garis kontur. Satu gambar untuk kedua tema.
+
+### 16.4 Warna bilah peramban
+
+`theme-color` terang `#FAF7F0` dan gelap `#151618` (sama dengan `--bg`), dipilih lewat `prefers-color-scheme`. Nilai ini mengikuti pengaturan sistem pengunjung, bukan tombol tema di situs.

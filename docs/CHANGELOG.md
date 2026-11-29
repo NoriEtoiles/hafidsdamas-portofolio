@@ -1,6 +1,6 @@
 # Changelog — Website Portofolio damas.my.id
 
-Status: format awal. Diperbarui 2026-11-24.
+Status: format awal. Diperbarui 2026-11-29.
 
 Format mengacu pada Keep a Changelog. Belum ada rilis, jadi entri dikelompokkan di bagian "Belum dirilis" dan diberi tanggal. Setelah rilis pertama, bagian itu diganti dengan judul berisi nomor versi dan tanggal, misalnya `## [1.0.0] — 2026-12-01`. Pemilik yang memutuskan nomor versi dan kapan rilis.
 
@@ -14,6 +14,8 @@ Aturan penulisan:
 ## [Belum dirilis]
 
 ### Ditambahkan
+- 2026-11-29: Potongan 4.10 (FR-15). Ikon tab `assets/favicon.svg` dan `assets/favicon-32.png`, ikon layar utama `assets/apple-touch-icon.png`, gambar bagikan `assets/og-image.png`; deskripsi meta, canonical, Open Graph, `twitter:card`, dan `theme-color` di `index.html`; ikon sementara `data:,` diganti. Tampilan halaman tidak berubah (`DESIGN.md` bagian 16, `docs/PRD.md` butir 24, 39, 42, dan 51).
+- 2026-11-28: Vercel Web Analytics di `<head>` `index.html`, ditambahkan lewat commit `4154d5b` di GitHub dan digabung pemilik di `79a2cf4` (`docs/PRD.md` butir 52).
 - 2026-11-27: Potongan 4.9 (FR-14, D-25). Tampilan HP 640 px ke bawah: navbar satu kartu kaca dengan menu yang membuka di dalam kartu (tombol tema, tombol menu ikon dua garis menjadi X, empat tautan, tombol Kontak di dasar, selubung ketuk-untuk-tutup, Escape, `aria-expanded`/`aria-controls`/`aria-label`); satu kolom di semua section, tombol selebar kolom, kata "Hafids" footer selebar kolom, ukuran huruf `clamp()`, rapat di 360 dan 260 px ke bawah (`index.html`, `js/navbar.js`, `css/components.css`, `css/layout.css`, `css/motion.css`, `css/tokens.css`, `css/base.css`, `DESIGN.md`, `docs/DECISIONS.md` D-25, `docs/PRD.md` butir 21, 44, 45).
 - 2026-11-26: Potongan 4.8 (FR-12). Audit reduced motion (awal dan berubah saat terbuka), fallback tanpa CDN dan tanpa JavaScript; tombol ganti tema dan salin email disembunyikan bila JavaScript mati (`index.html`).
 - 2026-11-26: Potongan 4.7b (D-21, D-22). Latar kontur topografi, sorotan kontur di bawah kursor (hanya perangkat dengan hover), dan cahaya pada kata "Hafids" di footer; keduanya mati dengan reduced motion (`js/contour.js`, `js/footer-glow.js`, `css/layout.css`, `css/motion.css`, `index.html`, `js/main.js`).
@@ -54,6 +56,7 @@ Aturan penulisan:
 - Belum ada.
 
 ### Catatan selisih dari mockup
+- 2026-11-29: Butir 51 sampai 54 ditambahkan di `docs/PRD.md` bagian 5: keterbatasan ikon dan metadata 4.10, rumusan analitik yang belum diselaraskan, offset menu HP 88 px berbanding 72 px di `DESIGN.md`, dan status tekan yang belum ada pada tiga jenis tautan.
 - 2026-11-26: Butir 39 diperbarui (Open Graph versi gelap dipilih), butir 41 dan 42 ditambahkan di `docs/PRD.md` bagian 5.
 - 2026-11-26: Butir 37 ditutup; butir 38 (kinerja mask dan kontras teks di atas sorotan belum diukur) dan 39 (mockup Open Graph menunggu persetujuan) ditambahkan di `docs/PRD.md` bagian 5.
 - 2026-11-25: Butir 35 sampai 37 ditambahkan di `docs/PRD.md` bagian 5 (benang di dasar halaman belum penuh, tombol CV placeholder, kontur dan cahaya footer belum punya potongan).
