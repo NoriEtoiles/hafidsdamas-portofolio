@@ -1,6 +1,6 @@
 # Changelog — Website Portofolio damas.my.id
 
-Status: format awal. Diperbarui 2026-11-29.
+Status: format awal. Diperbarui 2026-11-30.
 
 Format mengacu pada Keep a Changelog. Belum ada rilis, jadi entri dikelompokkan di bagian "Belum dirilis" dan diberi tanggal. Setelah rilis pertama, bagian itu diganti dengan judul berisi nomor versi dan tanggal, misalnya `## [1.0.0] — 2026-12-01`. Pemilik yang memutuskan nomor versi dan kapan rilis.
 
@@ -35,6 +35,7 @@ Aturan penulisan:
 - 2026-11-19: Enam dokumen awal proyek: `docs/PRD.md`, `docs/SOP-CODING.md`, `DESIGN.md`, `AGENTS.md`, `docs/DECISIONS.md`, dan `docs/CHANGELOG.md`. Semuanya berstatus draf dan menunggu persetujuan pemilik. Belum ada kode situs.
 
 ### Diubah
+- 2026-11-30: Potongan 4.11 (FR-02, D-27). Penanda navbar desktop menjadi cair: pil aktif melar dan mengalir ke tujuan dengan teks berwarna terbalik, tetesan saat hover dan fokus, teks membesar dekat kursor, percikan dan status tekan, serta kilap saat navbar berpisah; dengan reduced motion penanda melompat langsung; menu HP tidak berubah (`js/nav-liquid.js`, `js/navbar.js`, `css/components.css`, `css/motion.css`, `DESIGN.md`, `docs/PRD.md`, `docs/DECISIONS.md`).
 - 2026-11-28: Tombol Kontak navbar berbahan kaca seperti bagian lain, aktif berisian tinta atau perak, bukan hitam lalu emas (`css/components.css`, `css/motion.css`, `DESIGN.md`, `docs/DECISIONS.md` D-26, `docs/PRD.md` butir 50).
 - 2026-11-26: Tema terang dibuat lebih pucat atas persetujuan pemilik (D-24): `--bg` `#F6F1E6` ke `#FAF7F0`, `--g1` `#E8DFCB` ke `#F0E9D8`, `--line` `#D9D0BC` ke `#E0D7C3` (`css/tokens.css`, `DESIGN.md` bagian 3, `docs/DECISIONS.md`). Kontras diaudit ulang, semua lolos kecuali ikon Cisco (batas yang sudah disetujui).
 - 2026-11-25: Alfa `--glass` tema gelap dinaikkan dari 0,55 ke 0,70 atas persetujuan pemilik, supaya teks navbar mencapai 4,5:1 (4,62:1) di atas latar terburuk (`css/tokens.css`, `DESIGN.md` bagian 3).
@@ -56,6 +57,7 @@ Aturan penulisan:
 - Belum ada.
 
 ### Catatan selisih dari mockup
+- 2026-11-30: Butir 55 ditambahkan dan butir 54 diperbarui di `docs/PRD.md` bagian 5: penanda navbar cair berbeda dari board, dan status tekan kartu Karya serta tautan teks masih belum ada.
 - 2026-11-29: Butir 51 sampai 54 ditambahkan di `docs/PRD.md` bagian 5: keterbatasan ikon dan metadata 4.10, rumusan analitik yang belum diselaraskan, offset menu HP 88 px berbanding 72 px di `DESIGN.md`, dan status tekan yang belum ada pada tiga jenis tautan.
 - 2026-11-26: Butir 39 diperbarui (Open Graph versi gelap dipilih), butir 41 dan 42 ditambahkan di `docs/PRD.md` bagian 5.
 - 2026-11-26: Butir 37 ditutup; butir 38 (kinerja mask dan kontras teks di atas sorotan belum diukur) dan 39 (mockup Open Graph menunggu persetujuan) ditambahkan di `docs/PRD.md` bagian 5.

@@ -206,6 +206,14 @@ Format entri: ID, tanggal, status, keputusan, alasan, alternatif yang ditolak, s
 - **Konsekuensi:** Kontak tidak lagi menjadi tombol paling menonjol di navbar. Penekanan ditanggung tombol utama di halaman ("Lihat karya", "Salin email"). Jika pemilik ingin menonjolkannya lagi, cukup tambah isian aksen.
 - **Sumber:** instruksi 2026-11-28, `DESIGN.md` bagian 7 dan 12.
 
+## D-27 Penanda navbar desktop dibuat cair bergaya liquid glass
+- **Tanggal dan status:** Diusulkan pemilik 2026-11-30 dengan video acuan, dan disetujui pemilik pada hari yang sama setelah melihat purwarupa.
+- **Keputusan:** Penanda geser diganti penanda cair: pil aktif yang melar dan mengalir, teks berwarna terbalik di bawah pil, tetesan hover, pembesaran teks dekat kursor, percikan tekan, dan kilap saat navbar berpisah. Ditulis sendiri dengan pegas dan `requestAnimationFrame` di `js/nav-liquid.js`, tanpa pustaka tambahan. Hanya navbar desktop.
+- **Alasan:** Pemilik ingin animasi navbar yang cair seperti esensi liquid glass.
+- **Alternatif yang tidak diambil:** Mempertahankan penanda geser dan hanya menambah status tekan pada tautan nav (usulan mockup sebelumnya). Meniru bentuk pada video yang menyatu ke rel samping (tidak cocok untuk navbar mendatar). Menambah pustaka animasi. Menerapkannya juga di menu HP.
+- **Konsekuensi:** Ada satu modul baru dengan lingkar animasi sendiri yang berhenti saat diam. Tautan nav desktop kini punya status tekan, sehingga butir 54 di PRD tinggal menyangkut kartu Karya dan tautan teks. Gerak bertambah tetapi tetap sesuai MOTION 3 karena semuanya dipicu scroll, hover, fokus, atau klik.
+- **Sumber:** percakapan 2026-11-30, `DESIGN.md` bagian 7.4, 12, 13, dan 14.
+
 ## Keputusan tertunda
 
 - **Tampilan HP dan responsif:** HP disetujui (D-20, 2026-11-24). Tablet dan lebar menengah belum dirancang (Q-18). Benang latar di bawah 1180 px mengikuti D-09 sampai ada keputusan.

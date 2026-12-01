@@ -102,31 +102,104 @@
 .nav-link:not([aria-current="true"]):hover {
   background: var(--hover-wash);
 }
-/* Penanda aktif: satu pil yang berpindah (diposisikan skrip dari ukuran tautan sebenarnya).
-   Q-07: terang berisian tinta, gelap berisian perak. */
-.nav-pill {
+/* Penanda cair (js/nav-liquid.js). Urutan lapisan dari bawah: kilap, tetesan hover, teks tautan, pil aktif berisi
+   salinan teks berwarna terbalik, garis kilap pil, lalu percikan tekan. Q-07: pil terang berisian tinta, gelap perak.
+   Tanpa skrip kelas is-liquid tidak ada, dan hover biasa di atas tetap berlaku. */
+.is-liquid .nav-link:not([aria-current="true"]):hover {
+  background: transparent;
+}
+.nav-label {
+  display: inline-block;
+  transform-origin: center;
+}
+.nav-glint,
+.nav-drop,
+.nav-pill,
+.nav-rim,
+.nav-ripple {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 0;
-  width: 0;
-  height: 0;
   border-radius: 999px;
-  background: var(--fg);
-  opacity: 0;
   pointer-events: none;
 }
-.nav-pill.is-visible {
+.nav-glint {
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(72px circle at var(--mx, 50%) 50%, var(--sheen), transparent 100%);
+  opacity: 0;
+}
+/* Kilap hanya saat berpisah: saat itu batasnya sama dengan kapsul kaca. Saat menyatu, tepinya tampak terpotong. */
+.nav-bar.is-split .nav-links.is-hovered .nav-glint {
   opacity: 1;
+}
+.nav-drop {
+  z-index: 0;
+  border: 1px solid var(--glassB);
+  background: var(--hover-wash);
+  box-shadow: inset 0 1px 2px var(--glassHi), inset 0 -3px 8px var(--hover-wash);
+  opacity: 0;
+}
+.nav-pill {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: var(--fg);
+  color: var(--bg);
+  opacity: 0;
 }
 :root[data-theme="dark"] .nav-pill {
   background: var(--acc);
-}
-.nav-link[aria-current="true"] {
-  color: var(--bg);
-}
-:root[data-theme="dark"] .nav-link[aria-current="true"] {
   color: var(--onacc);
+}
+.nav-pill-item {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 500;
+}
+.nav-rim {
+  z-index: 3;
+  box-shadow: inset 0 1px 1px color-mix(in srgb, var(--bg) 32%, transparent),
+    inset 0 -2px 3px color-mix(in srgb, var(--bg) 14%, transparent);
+  opacity: 0;
+}
+:root[data-theme="dark"] .nav-rim {
+  box-shadow: inset 0 1px 1px var(--glassHi), inset 0 -2px 4px var(--glassHi);
+}
+.nav-ripple {
+  z-index: 4;
+  overflow: hidden;
+}
+.nav-ripple::before {
+  content: "";
+  position: absolute;
+  left: var(--rx);
+  top: var(--ry);
+  width: 220px;
+  height: 220px;
+  margin: -110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 38%, var(--glassHi) 52%, var(--hover-wash) 62%, transparent 70%);
+  transform: scale(0);
+  animation: nav-ripple 0.55s ease-out forwards;
+}
+.nav-ripple.is-on-pill::before {
+  background: radial-gradient(circle, transparent 38%, color-mix(in srgb, var(--bg) 40%, transparent) 54%, transparent 70%);
+}
+@keyframes nav-ripple {
+  from {
+    transform: scale(0.05);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
 }
 .nav-contact {
   display: inline-flex;
@@ -598,7 +671,12 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .nav-pill {
+  /* Menu HP tidak memakai penanda cair */
+  .nav-glint,
+  .nav-drop,
+  .nav-pill,
+  .nav-rim,
+  .nav-ripple {
     display: none;
   }
   .nav-link {

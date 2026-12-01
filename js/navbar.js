@@ -2,6 +2,8 @@
 // Di lebar HP (640 px ke bawah) juga mengatur menu buka-tutup di dalam kartu navbar (DESIGN.md bagian 15).
 // Tanpa skrip ini navbar tetap berfungsi sebagai tautan jangkar biasa, dalam keadaan menyatu.
 
+import { createNavFlow } from "./nav-liquid.js";
+
 const SPLIT_ABOVE = 40; // berpisah bila scroll melebihi ini (px)
 const MERGE_BELOW = 12; // menyatu lagi hanya bila scroll di bawah ini (px)
 const ACTIVE_LINE = 0.4; // tepi atas section melewati 40% tinggi viewport
@@ -20,11 +22,8 @@ export function initNavbar() {
   const mobile = window.matchMedia("(max-width: " + MOBILE_MAX + "px)");
   if (!bar || !group || links.length === 0) return;
 
-  // Penanda aktif dibuat di sini: tanpa skrip tidak ada sorotan, dan tidak ada elemen kosong di HTML
-  const pill = document.createElement("span");
-  pill.className = "nav-pill";
-  pill.setAttribute("aria-hidden", "true");
-  group.prepend(pill);
+  // Penanda aktif dibuat skrip: tanpa skrip tidak ada sorotan, dan tidak ada elemen kosong di HTML
+  const flow = createNavFlow(group, links);
 
   const idOf = (a) => a.getAttribute("href").slice(1);
   const navIds = links.map(idOf);
@@ -46,15 +45,7 @@ export function initNavbar() {
 
   // ---- Sorotan aktif ----
   function placePill() {
-    const link = links.find((a) => idOf(a) === activeId);
-    if (!link) {
-      pill.classList.remove("is-visible");
-      return;
-    }
-    pill.style.width = link.offsetWidth + "px";
-    pill.style.height = link.offsetHeight + "px";
-    pill.style.transform = "translate(" + link.offsetLeft + "px," + link.offsetTop + "px)";
-    pill.classList.add("is-visible");
+    flow.setActive(links.findIndex((a) => idOf(a) === activeId));
   }
 
   function setActive(id) {
@@ -157,15 +148,14 @@ export function initNavbar() {
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", () => {
     updateSplit();
-    placePill();
+    flow.measure();
   });
   // Ukuran tautan bisa berubah saat font termuat atau zoom berganti
-  if ("ResizeObserver" in window) new ResizeObserver(placePill).observe(group);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placePill);
+  if ("ResizeObserver" in window) new ResizeObserver(flow.measure).observe(group);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(flow.measure);
 
-  // Keadaan awal tanpa transisi, lalu aktifkan transisi pil
+  // Keadaan awal: pil langsung berada di tempat tanpa gerak
   updateSplit();
+  flow.measure();
   setActive(detectActive());
-  placePill();
-  requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.add("is-ready")));
 }

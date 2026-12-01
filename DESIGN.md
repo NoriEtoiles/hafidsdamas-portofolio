@@ -1,6 +1,6 @@
 # DESIGN.md — Portofolio damas.my.id
 
-Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-11-29.
+Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-11-30.
 
 Catatan 2026-11-24: pemilik menyetujui board "Versi 4" (desktop) dan empat board HP. Versi 4 menggantikan Versi 3 sebagai sumber kebenaran. Pada hari yang sama pemilik menyetujui tiga perbaikan kontras di bagian 3.4 (board "Versi 4c"), yang kini sudah menjadi isi Versi 4 dan board HP.
 
@@ -18,7 +18,7 @@ Tujuan rasa dari pemilik: kesan pertama membuat pengunjung takjub dan menganggap
 |---|---|---|
 | ENERGY | 3 | Tujuannya kesan pertama yang kuat. Nama dan judul section memakai huruf display kapital berukuran 64 sampai 184 px. Ada satu aksen (emas di tema terang, perak di tema gelap) dan satu motif identitas (sudut terpotong). Kata "Hafids" raksasa memotong bagian bawah footer. |
 | RHYTHM | 3 | Tiap section punya komposisi sendiri: hero asimetris (nama besar di kiri, foto dengan blok aksen bergeser di kanan), Skills tiga kelompok dengan kisi kotak ikon (tanpa kartu pembungkus), Karya satu kartu besar dengan slot putus-putus, Tentang dua lini masa berdampingan, Kontak satu kalimat besar. Padding atas section berbeda (72, 40, 112 px). |
-| MOTION | 3 | Ada koreografi yang punya pemicu jelas: navbar menyatu lalu berpisah saat scroll, sorotan navbar berpindah, benang latar tergambar mengikuti scroll, nama naik per baris, judul section terisi, bagian masuk bertahap, tema berganti dengan lingkaran. Tidak ada parallax atau pin. Tidak ada gerak yang berulang tanpa henti: semua gerak dipicu scroll, klik, atau hover. |
+| MOTION | 3 | Ada koreografi yang punya pemicu jelas: navbar menyatu lalu berpisah saat scroll, sorotan navbar mengalir dan menanggapi kursor, benang latar tergambar mengikuti scroll, nama naik per baris, judul section terisi, bagian masuk bertahap, tema berganti dengan lingkaran. Tidak ada parallax atau pin. Tidak ada gerak yang berulang tanpa henti: semua gerak dipicu scroll, klik, atau hover. |
 
 Catatan perubahan: kesepakatan awal pada 2026-11-17 adalah MOTION 2. Versi 3 dan instruksi sesi 2026-11-19 menaikkannya menjadi 3. Alasan lengkapnya ada di `docs/DECISIONS.md` (D-05).
 
@@ -207,17 +207,29 @@ Satu `<header>` sticky (`top: 16px`, `z-index: 20`, lebar maksimum 1240 px, padd
 
 `backdrop-filter: blur(20px) saturate(1.7)`, latar `--glass`, garis tepi 1 px `--glassB`, bayangan dalam `inset 0 1px 1px --glassHi`, bayangan luar `0 10px 30px --shadow`, ditambah lapisan kilap diagonal 135 derajat dari `--sheen` ke transparan pada 45%. Di halaman, kaca hanya dipakai di navbar; satu-satunya pemakaian di luar halaman adalah ikon tab yang meniru rupa kaca (bagian 16). Alasan tertulis: pemilik meminta bahan kaca (ide 2026-11-18) agar konten yang lewat di belakang navbar tetap terlihat, dan kaca menandai perubahan bentuk dari kapsul menjadi bagian-bagian. Kaca tidak boleh meluas ke elemen lain.
 
-### 7.4 Sorotan section aktif
+### 7.4 Sorotan section aktif (penanda cair)
 
-Satu penanda isian `--acc` (radius 999 px, 104 × 40 px) berpindah di belakang tautan aktif dengan `transform: translateX(indeks × 104px)` selama 0,5 detik, `cubic-bezier(.3,1.3,.5,1)` (sedikit melampaui lalu kembali). Teks tautan aktif berubah menjadi `--onacc`. Tautan tidak aktif yang di-hover mendapat latar `rgba(120,110,90,.16)`.
+Disetujui pemilik 2026-11-30 lewat purwarupa (video dan berkas yang bisa dicoba) dengan acuan video dari pemilik (D-27). Rancangan ini menggantikan penanda geser 0,5 detik pada board Versi 4 dan hanya berlaku di navbar desktop (di atas 640 px); menu HP tidak berubah. Kodenya ada di `js/nav-liquid.js`.
 
-Penentuan section aktif: section dianggap aktif saat tepi atasnya melewati 40% tinggi viewport. Di dasar halaman, section terakhir (Kontak) otomatis aktif. Saat Kontak aktif, penanda nav menghilang (opasitas 0) dan tombol "Kontak" berubah dari kaca menjadi isian `--fg` dengan teks `--bg` (terang) atau `--onacc` (gelap), sama seperti penanda aktif tautan nav (revisi D-26; sebelumnya hitam berubah emas). Tautan aktif membawa `aria-current="true"`.
+| Bagian | Rupa dan perilaku |
+|---|---|
+| Pil aktif | Isian `--fg` (terang) atau `--acc` (gelap), radius 999 px, seukuran tautan yang diukur dari halaman. Saat berpindah, tiap tepi digerakkan pegas sendiri: tepi di sisi tujuan (kekakuan 520, redaman 34) mendahului tepi belakang (kekakuan 190, redaman 23), sehingga pil melar lalu menyusut dan memipih paling banyak 5 px per sisi. Pantulannya tertahan 2 px di luar tautan paling tepi. Perpindahan dari Beranda ke Tentang menetap dalam sekitar 0,4 detik. |
+| Teks di bawah pil | Salinan teks berwarna `--bg` (terang) atau `--onacc` (gelap) dipotong mengikuti bentuk pil, sehingga warna teks terbalik tepat di bawah pil pada setiap bingkai. |
+| Tetesan hover | Bidang tipis `--hover-wash` bergaris `--glassB` dengan bayangan dalam mengalir ke tautan yang di-hover atau menerima fokus keyboard, lalu memudar saat menyatu dengan pil aktif. |
+| Pembesaran teks | Teks tautan membesar paling banyak 14 persen menurut jaraknya dari kursor (jangkauan sekitar 70 px). |
+| Tekan | Percikan melingkar dari titik tekan selama 0,55 detik dan teks mengecil ke 0,9 kali. Pada tautan aktif pil mengecil sekitar 3 px per sisi; pada tautan lain tetesan mengecil 2 px per sisi. Tombol Enter memberi pengecilan tanpa percikan. |
+| Kilap kursor | Cahaya lunak `--sheen` mengikuti kursor, hanya saat navbar berpisah. Saat menyatu, batas bidangnya tidak sama dengan kapsul sehingga tepinya tampak terpotong. |
+| Garis kilap pil | Bayangan dalam tipis di tepi pil aktif. |
+
+Pada layar sentuh dengan navbar desktop, tetesan hover dan pembesaran tidak dipakai; percikan tekan tetap ada.
+
+Penentuan section aktif: section dianggap aktif saat tepi atasnya melewati 40% tinggi viewport. Di dasar halaman, section terakhir (Kontak) otomatis aktif. Saat Kontak aktif, penanda nav mengalir ke tepi kanan sambil memudar sampai hilang, dan tombol "Kontak" berubah dari kaca menjadi isian `--fg` dengan teks `--bg` (terang) atau `--onacc` (gelap), sama seperti penanda aktif tautan nav (revisi D-26; sebelumnya hitam berubah emas). Tautan aktif membawa `aria-current="true"`.
 
 Selama scroll mulus ke suatu section, sorotan langsung berpindah ke tujuan dan tidak mengikuti section yang dilewati.
 
 ### 7.5 Catatan untuk implementasi
 
-Penanda di board memakai lebar tetap 104 px sebagai konstanta. Di situs asli, posisi dan lebar penanda sebaiknya dibaca dari ukuran tautan sebenarnya agar tidak patah saat zoom, ganti font, atau tautan berubah. Penentuan section aktif di board dihitung dari `offsetTop` pada setiap scroll. Di situs asli, ScrollTrigger sudah tersedia dan cukup dipakai untuk itu.
+Penanda di board memakai lebar tetap 104 px sebagai konstanta. Di situs asli, posisi dan ukuran penanda dibaca dari ukuran tautan sebenarnya, dibaca ulang saat font termuat, zoom, atau lebar berubah, dan mengikuti baris bila tautan membungkus. Lingkar animasi (`requestAnimationFrame`) berhenti begitu semua nilai diam. Penentuan section aktif di board dihitung dari `offsetTop` pada setiap scroll. Di situs asli, ScrollTrigger sudah tersedia dan cukup dipakai untuk itu.
 
 ## 8. Scroll mulus
 
@@ -300,7 +312,7 @@ Elemen disembunyikan oleh gaya yang hanya aktif bila kelas `js` terpasang di aka
 |---|---|---|---|---|
 | Tautan teks (`.lnk`) | garis bawah 1 px tumbuh dari kiri (0,3 detik) | belum ada | kontur 2 px `currentColor`, jarak 4 px | tidak ada |
 | Tombol (`.btn`) | naik 2 px, tombol sekunder berubah ke `--line` | kembali ke posisi awal | kontur 2 px | belum ada |
-| Tautan nav | latar `rgba(120,110,90,.16)` bila tidak aktif | belum ada | kontur 2 px | tidak ada |
+| Tautan nav (desktop, bagian 7.4) | tetesan mengalir ke tautan, teks membesar, kilap saat navbar berpisah | percikan, teks mengecil ke 0,9, pil atau tetesan mengempis | kontur 2 px, tetesan mengikuti fokus | tidak ada |
 | Tombol "Kontak" (revisi D-26) | wash `--hover-wash` seperti logo dan tombol tema | wash lalu mengecil 0,96 | kontur 2 px | tidak ada |
 | Logo "Hafids" | latar `--hover-wash` (Q-13, disetujui 2026-11-25) | wash yang sama, mengecil ke 0,96 | kontur 2 px | tidak ada |
 | Tombol tema | latar `--hover-wash`, ikon berputar 18 derajat (Q-13) | wash yang sama, mengecil ke 0,92 | kontur 2 px | tidak ada |
@@ -321,6 +333,7 @@ Bila pengguna memilih kurangi gerak:
 - Kelas `js` tidak dipasang, jadi tidak ada animasi masuk: nama, tagline, kartu, dan judul langsung tampil penuh.
 - Transisi navbar (lebar, kapsul, kaca) dimatikan, jadi menyatu dan berpisah berlangsung langsung.
 - Transisi hover, sorotan nav, tombol, kartu, dan lini masa dimatikan.
+- Penanda navbar cair melompat langsung ke tujuan, tanpa melar, pembesaran teks, dan percikan. Tetesan hover muncul langsung, dan status tekan tetap terlihat sebagai pengecilan seketika.
 - Tidak ada scroll animasi, perpindahan ke section langsung melompat. Di situs asli Lenis tidak dijalankan.
 - Benang tergambar penuh tanpa titik, tanpa animasi.
 - Tema berganti langsung tanpa lingkaran.
@@ -332,15 +345,15 @@ Di board, preferensi dibaca saat pemuatan. Situs asli sebaiknya juga mendengarka
 
 | Pola yang berpotensi dianggap slop | Keputusan |
 |---|---|
-| Glassmorphism | Di halaman hanya navbar (alasan di 7.3). Ikon tab dan ikon layar utama meniru kaca dengan gradasi tonal atas permintaan pemilik, agar ikon terbaca sebagai satu keluarga dengan navbar (bagian 16). |
+| Glassmorphism | Di halaman hanya navbar (alasan di 7.3). Ikon tab dan ikon layar utama meniru kaca dengan gradasi tonal atas permintaan pemilik, agar ikon terbaca sebagai satu keluarga dengan navbar (bagian 16). Tetesan, garis kilap pil, dan kilap kursor pada penanda cair diminta pemilik 2026-11-30 sebagai esensi liquid glass, memakai token yang sudah ada, dan tidak keluar dari navbar (bagian 7.4). |
 | Bentuk pil | Hanya bagian navbar. Alasan di bagian 6. |
-| Gradasi | Dua pemakaian: latar `--g1` ke `--bg` pada 900 px pertama (tonal, untuk kedalaman hero) dan teks "ITSC" dari `--i1` ke `--i2` (satu-satunya tempat emas dipakai sebagai teks identitas, atas permintaan pemilik pada 2026-11-17). Ikon (bagian 16) memakai gradasi tonal putih ke abu muda untuk meniru kaca. Tidak ada gradasi biru-ungu atau pelangi. Ujung `--i2` masih bermasalah kontras (3.4). |
-| Bayangan dan glow | Bayangan hanya pada kaca navbar. Glow hanya pada nama "Hafids" di footer (bagian 9c), satu elemen, dengan alasan tertulis. Kartu tidak berbayangan. |
+| Gradasi | Dua pemakaian: latar `--g1` ke `--bg` pada 900 px pertama (tonal, untuk kedalaman hero) dan teks "ITSC" dari `--i1` ke `--i2` (satu-satunya tempat emas dipakai sebagai teks identitas, atas permintaan pemilik pada 2026-11-17). Ikon (bagian 16) memakai gradasi tonal putih ke abu muda untuk meniru kaca. Penanda cair (bagian 7.4) memakai gradasi radial tonal untuk kilap kursor dan percikan tekan, hanya di navbar dan hanya saat dipicu pengunjung. Tidak ada gradasi biru-ungu atau pelangi. Ujung `--i2` masih bermasalah kontras (3.4). |
+| Bayangan dan glow | Bayangan hanya pada kaca navbar, termasuk bayangan dalam tetesan dan pil. Glow tetap hanya pada nama "Hafids" di footer (bagian 9c), ditambah kilap kursor navbar yang lunak dan hanya saat hover (bagian 7.4), keduanya dengan alasan tertulis. Kartu tidak berbayangan. |
 | Latar grid atau titik | Tidak ada grid atau titik. Versi 4 menambah latar kontur topografi dengan alasan tertulis di bagian 9b (selaras dengan benang latar, diminta pemilik). |
 | Font default | Tidak dipakai. Big Shoulders Display dan Familjen Grotesk dipilih untuk karakter, bukan default. |
 | Ikon generik AI | Tidak ada. Ikon adalah ikon teknologi yang memang dipakai. |
 | Data karangan | Tidak ada. Foto, tangkapan layar, logo, dan proyek berikutnya adalah placeholder berlabel. |
-| Gerak tak berujung | Tidak ada. Semua gerak punya pemicu: sorotan kontur mengikuti kursor, sapuan footer berjalan sekali saat terlihat dan sekali per hover. |
+| Gerak tak berujung | Tidak ada. Semua gerak punya pemicu: penanda navbar bergerak karena scroll, hover, fokus, atau klik lalu berhenti, sorotan kontur mengikuti kursor, sapuan footer berjalan sekali saat terlihat dan sekali per hover. |
 | Kontrol tak berfungsi | Setiap tautan menuju tujuan nyata. Tautan Karya menuju https://damascell.vercel.app/. |
 | Palet melebihi batas | Dua tema, satu aksen per tema. Warna merek hanya pada ikon di kotak skill, dan sama di kedua tema kecuali tiga ikon tinta (bagian 5). |
 
@@ -354,7 +367,7 @@ Yang berbeda di HP:
 
 | Hal | Desktop (Versi 4) | HP |
 |---|---|---|
-| Navbar (direvisi 2026-11-27, D-25) | Logo, empat tautan dengan sorotan geser, tombol tema, tombol Kontak | Satu kartu kaca bersudut 20 px: logo di kiri, tombol tema dan tombol menu (ikon dua garis, berubah menjadi X saat terbuka) di kanan, masing-masing 44 px bersudut 12 px dengan garis tipis. Menu membuka ke bawah di dalam kartu yang sama: empat baris tautan 52 px dipisah garis tipis, lalu tombol Kontak selebar kartu di dasar (gelap di terang, perak di gelap, beraksen saat aktif). Bagian aktif: teks beraksen (`--accT`) dan tanda centang, bukan hanya warna |
+| Navbar (direvisi 2026-11-27, D-25) | Logo, empat tautan dengan penanda cair (bagian 7.4), tombol tema, tombol Kontak | Satu kartu kaca bersudut 20 px: logo di kiri, tombol tema dan tombol menu (ikon dua garis, berubah menjadi X saat terbuka) di kanan, masing-masing 44 px bersudut 12 px dengan garis tipis. Menu membuka ke bawah di dalam kartu yang sama: empat baris tautan 52 px dipisah garis tipis, lalu tombol Kontak selebar kartu di dasar (gelap di terang, perak di gelap, beraksen saat aktif). Bagian aktif: teks beraksen (`--accT`) dan tanda centang, bukan hanya warna |
 | Menyatu dan berpisah | Lebar 744 ke 1144 px | Tidak ada: kartu kaca selalu tampil dengan lebar penuh kolom (revisi D-25; rancangan lama melebur di puncak) |
 | Benang latar | Ada di atas 1180 px | Tidak ada |
 | Hero | Dua kolom | Nama, tagline, paragraf, tombol selebar kolom, lalu foto 4:5 di bawah |
