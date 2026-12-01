@@ -1,6 +1,6 @@
 # DESIGN.md — Portofolio damas.my.id
 
-Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-11-30.
+Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-12-01.
 
 Catatan 2026-11-24: pemilik menyetujui board "Versi 4" (desktop) dan empat board HP. Versi 4 menggantikan Versi 3 sebagai sumber kebenaran. Pada hari yang sama pemilik menyetujui tiga perbaikan kontras di bagian 3.4 (board "Versi 4c"), yang kini sudah menjadi isi Versi 4 dan board HP.
 
@@ -310,19 +310,19 @@ Elemen disembunyikan oleh gaya yang hanya aktif bila kelas `js` terpasang di aka
 
 | Elemen | Hover | Active | Fokus keyboard | Nonaktif |
 |---|---|---|---|---|
-| Tautan teks (`.lnk`) | garis bawah 1 px tumbuh dari kiri (0,3 detik) | belum ada | kontur 2 px `currentColor`, jarak 4 px | tidak ada |
-| Tombol (`.btn`) | naik 2 px, tombol sekunder berubah ke `--line` | kembali ke posisi awal | kontur 2 px | belum ada |
+| Tautan teks (`.lnk`, di situs `.link-underline`) | garis bawah 1 px tumbuh dari kiri (0,3 detik) | teks dan garis berwarna `--accT`, garis menjadi 3 px (D-28) | kontur 2 px `currentColor`, jarak 4 px | tidak ada |
+| Tombol (`.btn`) | naik 2 px, tombol sekunder berubah ke `--line` | kembali ke posisi awal | kontur 2 px | garis putus-putus dan teks `--mut`, tanpa isian, tanpa naik, kursor `not-allowed` |
 | Tautan nav (desktop, bagian 7.4) | tetesan mengalir ke tautan, teks membesar, kilap saat navbar berpisah | percikan, teks mengecil ke 0,9, pil atau tetesan mengempis | kontur 2 px, tetesan mengikuti fokus | tidak ada |
 | Tombol "Kontak" (revisi D-26) | wash `--hover-wash` seperti logo dan tombol tema | wash lalu mengecil 0,96 | kontur 2 px | tidak ada |
 | Logo "Hafids" | latar `--hover-wash` (Q-13, disetujui 2026-11-25) | wash yang sama, mengecil ke 0,96 | kontur 2 px | tidak ada |
 | Tombol tema | latar `--hover-wash`, ikon berputar 18 derajat (Q-13) | wash yang sama, mengecil ke 0,92 | kontur 2 px | tidak ada |
-| Kartu Karya | gambar naik 6 px (0,35 detik), garis bawah 3 px tumbuh di judul | belum ada | kontur 2 px | tidak ada |
+| Kartu Karya | gambar naik 6 px (0,35 detik), garis bawah 3 px tumbuh di judul | gambar turun ke posisi awal dan mengecil ke 0,985, garis judul menjadi 7 px (D-28) | kontur 2 px | tidak ada |
 | Item lini masa | opasitas naik dari 0,55 ke 1 (bila tidak aktif) | tidak interaktif | tidak interaktif | tidak ada |
 | Kotak skill (tidak interaktif) | naik 3 px, garis tepi berubah ke warna ikon | tidak interaktif | tidak interaktif | tidak ada |
 | Latar kontur | sorotan kontur mengikuti kursor (bagian 9b) | tidak interaktif | tidak interaktif | tidak ada |
 | Nama "Hafids" di footer | sapuan cahaya kiri ke kanan (bagian 9c) | tidak interaktif | tidak interaktif | tidak ada |
 
-Sel "belum ada" adalah celah di mockup terhadap aturan antislop bahwa tiap elemen interaktif punya status hover, active, dan fokus yang berbeda. Celah itu harus ditutup saat membangun, dan rancangannya ditunjukkan dulu ke pemilik bila menyangkut tampilan. Semua elemen yang bisa diklik memakai `cursor: pointer`, diatur sekali di lapisan dasar.
+Aturan antislop mewajibkan tiap elemen interaktif punya status hover, active, dan fokus yang berbeda. Board Versi 4 tidak menggambar semua status tekan. Celah terakhir, yaitu kartu Karya dan tautan teks, ditutup di potongan 4.12 setelah mockupnya disetujui pemilik (D-28). Kontras teks tautan saat ditekan: tema terang 6,07:1 di atas `--bg` dan 5,37:1 di atas `--g1`, tema gelap 11,45:1 dan 9,70:1. Durasi perpindahannya sama dengan hover, jadi klik yang sangat singkat hanya memperlihatkan sebagian perubahan. Semua elemen yang bisa diklik memakai `cursor: pointer`, diatur sekali di lapisan dasar.
 
 Umpan balik tombol "Salin email": teks berubah menjadi "Tersalin" selama 2 detik dan sebuah `aria-live="polite"` mengumumkan "Email tersalin". Di mockup pesan itu muncul meskipun penyalinan ke clipboard gagal. Di situs asli, pesan sukses hanya boleh muncul bila penyalinan benar berhasil (lihat FR-08).
 

@@ -315,6 +315,10 @@
 .link-underline:hover {
   background-size: 100% 1px;
 }
+.link-underline:active {
+  color: var(--accT);
+  background-size: 100% 3px;
+}
 
 .footer-meta .link-underline {
   font-weight: 400;
@@ -421,6 +425,10 @@
 .project-card:hover .project-image {
   transform: translateY(-6px);
 }
+/* Tekan: harus sesudah aturan hover karena kekuatan selektornya sama */
+.project-card:active .project-image {
+  transform: translateY(0) scale(0.985);
+}
 .project-meta {
   margin-top: 20px;
   font-size: 14px;
@@ -436,6 +444,9 @@
 }
 .project-card:hover .project-title {
   background-size: 100% 3px;
+}
+.project-card:active .project-title {
+  background-size: 100% 7px;
 }
 .project-text {
   margin-top: 12px;

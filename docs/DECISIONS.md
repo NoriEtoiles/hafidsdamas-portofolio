@@ -214,6 +214,13 @@ Format entri: ID, tanggal, status, keputusan, alasan, alternatif yang ditolak, s
 - **Konsekuensi:** Ada satu modul baru dengan lingkar animasi sendiri yang berhenti saat diam. Tautan nav desktop kini punya status tekan, sehingga butir 54 di PRD tinggal menyangkut kartu Karya dan tautan teks. Gerak bertambah tetapi tetap sesuai MOTION 3 karena semuanya dipicu scroll, hover, fokus, atau klik.
 - **Sumber:** percakapan 2026-11-30, `DESIGN.md` bagian 7.4, 12, 13, dan 14.
 
+## D-28 Status tekan pada kartu Karya dan tautan teks
+- **Tanggal dan status:** Disetujui pemilik 2026-12-01 setelah melihat mockup tema terang dan gelap.
+- **Keputusan:** Saat ditekan, gambar kartu Karya turun ke posisi awal dan mengecil ke 0,985, dan garis bawah judul menebal dari 3 px menjadi 7 px. Tautan bergaris bawah berubah ke warna `--accT` dan garisnya menebal dari 1 px menjadi 3 px. Hanya CSS, memakai token dan durasi transisi yang sudah ada.
+- **Alasan:** Menutup butir 54 di PRD: tampilan tekan belum berbeda dari hover, padahal aturan antislop mewajibkannya.
+- **Konsekuensi:** Aturan tekan kartu harus ditulis sesudah aturan hover di `css/components.css`. Aturan berlaku juga di HP, tetapi tampilannya lewat sentuhan belum diuji, dan di iPhone bisa tidak muncul tanpa pendengar `touchstart` (tidak ditambahkan).
+- **Sumber:** percakapan 2026-12-01, `DESIGN.md` bagian 12, `docs/PRD.md` butir 54.
+
 ## Keputusan tertunda
 
 - **Tampilan HP dan responsif:** HP disetujui (D-20, 2026-11-24). Tablet dan lebar menengah belum dirancang (Q-18). Benang latar di bawah 1180 px mengikuti D-09 sampai ada keputusan.
