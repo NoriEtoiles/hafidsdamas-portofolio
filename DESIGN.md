@@ -138,11 +138,11 @@ Keputusan 2026-11-24 (Q-04): berkas huruf dilayani sendiri dari repo dalam forma
 
 Status: bagian ini menggambarkan Versi 4 (diusulkan 2026-11-19, direvisi, disetujui pemilik 2026-11-24). Versi 3 yang disetujui memakai warna ikon yang berpindah antar tema, dan permintaan pemilik 2026-11-19 mengubahnya (D-21, direvisi D-22).
 
-- **Ikon teknologi:** Simple Icons (pustaka berlisensi CC0). Path SVG diambil dari board apa adanya, `viewBox="0 0 24 24"`, ukuran 30 px, `aria-hidden="true"`. Nama skill tetap tertulis sebagai teks di bawah ikon. Merek dagang tetap milik pemiliknya masing-masing, jadi ikon hanya dipakai untuk menandai teknologi yang memang dipakai Hafids, bukan untuk mengesankan afiliasi. Versi Simple Icons yang dipakai dicatat saat situs dibangun.
+- **Ikon teknologi:** Simple Icons (pustaka berlisensi CC0). Path SVG diambil dari board apa adanya, `viewBox="0 0 24 24"`, ukuran 32 px (30 px sebelum potongan 4.14), `aria-hidden="true"`. Nama skill tetap tertulis sebagai teks di bawah ikon. Merek dagang tetap milik pemiliknya masing-masing, jadi ikon hanya dipakai untuk menandai teknologi yang memang dipakai Hafids, bukan untuk mengesankan afiliasi. Versi Simple Icons yang dipakai dicatat saat situs dibangun.
 - **SQL:** digambar sendiri (silinder basis data), warna indigo netral `#5B6BD6` karena tidak ada merek tunggal yang diwakili.
 - **Matahari dan bulan** pada tombol tema: digambar sendiri, garis 1,8 px, `viewBox="0 0 24 24"`, 20 px, `aria-hidden`. Tombolnya punya `aria-label="Ganti tema terang atau gelap"`.
 
-**Bentuk Skills (revisi D-22).** Tidak ada lagi kartu besar di belakang kelompok. Tiap kelompok (Web, Jaringan, Kode dan data) hanya berupa label kecil, judul, satu kalimat, dan kisi kotak skill dua kolom yang langsung duduk di latar halaman. Tiap skill adalah satu kotak (tinggi minimal 116 px, radius 16 px, garis tepi 1 px) berisi ikon di atas dan nama di bawah. Kotak itu mengikuti tema lewat dua token: `--tile` (`#FFFDF8` terang, `#23252A` gelap) dan `--tileB` (garis tepi, `rgba(120,110,90,.24)` terang, `rgba(255,255,255,.08)` gelap). Radius 16 px pada kotak kecil menyimpang dari motif sudut terpotong (bagian 6), yang tetap dipakai pada foto dan tangkapan layar. Penyimpangan ini mengikuti referensi pemilik.
+**Bentuk Skills (revisi D-22).** Tidak ada lagi kartu besar di belakang kelompok. Tiap kelompok (Web, Jaringan, Kode dan data) hanya berupa label kecil, judul, satu kalimat, dan kisi kotak skill dua kolom yang langsung duduk di latar halaman. Tiap skill adalah satu kotak (tinggi minimal 116 px, padding 16 px, radius 16 px, garis tepi 1 px) berisi ikon di atas dan nama di bawah. Jarak antar kotak 12 px dan jarak dalam kotak 16 px (potongan 4.14). Kotak itu mengikuti tema lewat dua token: `--tile` (`#FFFDF8` terang, `#23252A` gelap) dan `--tileB` (garis tepi, `rgba(120,110,90,.24)` terang, `rgba(255,255,255,.08)` gelap). Radius 16 px pada kotak kecil menyimpang dari motif sudut terpotong (bagian 6), yang tetap dipakai pada foto dan tangkapan layar. Penyimpangan ini mengikuti referensi pemilik.
 
 **Warna ikon tetap di kedua tema.** Satu warna per ikon, tidak berubah saat tema berganti, dengan pengecualian yang dicatat di bawah:
 - Tiga ikon yang merek aslinya hitam atau hampir hitam (GitHub, Vercel, MikroTik) memakai warna tinta `--fg`: `#1B1A17` di tema terang dan `#ECEDEF` di tema gelap. Hitam di atas kotak gelap tidak terbaca (1,2:1), dan satu-satunya cara menjaganya konstan adalah kotak yang tidak mengikuti tema, yang ditolak pemilik. Ini satu-satunya ikon yang warnanya berpindah.
@@ -179,7 +179,7 @@ Satu motif identitas yang berulang: sudut kanan bawah dipotong miring.
 clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
 ```
 
-Ukuran potongan selalu 28 px. Dipakai pada tempat foto, kartu kelompok Skills, dan tempat tangkapan layar Karya. Di belakang foto ada satu blok `--acc` dengan bentuk yang sama, bergeser `14px` ke kanan dan ke bawah (`inset: 14px -14px -14px 14px`) sebagai bayangan identitas. Aturan penggunaan:
+Ukuran potongan selalu 28 px. Dipakai pada tempat foto, kartu kelompok Skills, dan tempat tangkapan layar Karya. Di belakang foto ada satu blok `--acc` dengan bentuk yang sama, bergeser `16px` ke kanan dan ke bawah (`inset: 16px -16px -16px 16px`, 14 px sebelum potongan 4.14) sebagai bayangan identitas. Aturan penggunaan:
 
 - Hanya sudut kanan bawah, tidak dipakai di sudut lain.
 - Tombol tidak memakai motif ini. Tombol berradius 4 px.
@@ -444,3 +444,19 @@ Angka di lingkaran penanda lini masa diganti logo asli yang diberikan pemilik. L
 - Tanda tanya berwarna `--accT`. Tiap 5 detik pita `--fg` menyapu dari kiri ke kanan selama 2 detik, memakai pola yang sama dengan sapuan di footer (bagian 9c). Kontras glyph: `--accT` 6,07:1 dan puncak sapuan `--fg` 16,26:1 di tema terang, 11,45:1 dan 15,46:1 di tema gelap (teks besar, batas 3:1).
 - Reduced motion: cincin dan sapuan tidak berjalan, tanda tanya diam berwarna `--accT`. Mode warna paksa: tanda tanya memakai `CanvasText`.
 - Ini satu-satunya gerak tanpa pemicu di situs (pengecualian tertulis di bagian 14). Animasi hanya mengubah `transform` dan `background-position` pada satu elemen kecil.
+
+## 18. Spasi pada kelipatan 4 px (potongan 4.14, 2026-12-02, D-30)
+
+Tujuh nilai spasi yang tidak berada pada kelipatan 4 px dirapikan setelah audit unslop. Perubahannya sekitar 2 px per tempat.
+
+| Tempat | Sebelum | Sesudah |
+|---|---|---|
+| Blok `--acc` di belakang foto Hero (`.photo-frame::before`) | geser 14 px | 16 px |
+| Jarak antar kotak skill (`.skill-grid`) | 10 px | 12 px |
+| Jarak dalam kotak skill (`.skill`) | 14 px | 16 px |
+| Padding kotak skill | 16, 14, 14 px | 16 px sama rata |
+| Ikon skill (`.skill svg`) | 30 px | 32 px |
+| Jarak atas jabatan dan keterangan lini masa | 6 px | 8 px |
+| Jarak atas kalimat kelompok Skills | 14 px | 16 px |
+
+Nilai berikut sengaja dibiarkan karena bukan jarak biasa atau sudah tercatat sebagai geometri yang disetujui: padding tombol Kontak navbar 26 px dan inset kaca navbar -6 px dan -8 px (bagian 7), padding kartu navbar HP 14 px dan 6 px, tinggi potongan kata "Hafids" di footer 230 px, dan diameter titik orbit tanda tanya 6 px (bagian 17). Tinggi halaman bertambah 16 px di desktop dan 30 px di HP.

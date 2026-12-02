@@ -35,6 +35,7 @@ Aturan penulisan:
 - 2026-11-19: Enam dokumen awal proyek: `docs/PRD.md`, `docs/SOP-CODING.md`, `DESIGN.md`, `AGENTS.md`, `docs/DECISIONS.md`, dan `docs/CHANGELOG.md`. Semuanya berstatus draf dan menunggu persetujuan pemilik. Belum ada kode situs.
 
 ### Diubah
+- 2026-12-02: Potongan 4.14 (D-30). Tujuh nilai spasi di Hero, kotak skill, dan lini masa dirapikan ke kelipatan 4 px, ikon skill menjadi 32 px (`css/components.css`, `css/layout.css`, `DESIGN.md` bagian 18, `docs/PRD.md`, `docs/DECISIONS.md`).
 - 2026-12-02: Potongan 4.13 (FR-07, D-29). Penanda lini masa Tentang berisi logo SMKN 2 Klaten, SMPN 1 Klaten, dan ITSC; penanda PTN berisi tanda tanya beranimasi; item aktif bercincin aksen (`index.html`, `css/components.css`, `css/motion.css`, `assets/logo-smkn2-klaten.png`, `assets/logo-smpn1-klaten.png`, `assets/logo-itsc.png`, `DESIGN.md` bagian 17, `docs/PRD.md`, `docs/DECISIONS.md`).
 - 2026-12-01: Potongan 4.12 (FR-06, FR-08, D-28). Status tekan: gambar kartu Karya mengecil ke 0,985 dengan garis judul 7 px, dan tautan bergaris bawah berubah ke warna `--accT` dengan garis 3 px (`css/components.css`, `DESIGN.md`, `docs/PRD.md`, `docs/DECISIONS.md`).
 - 2026-11-30: Potongan 4.11 (FR-02, D-27). Penanda navbar desktop menjadi cair: pil aktif melar dan mengalir ke tujuan dengan teks berwarna terbalik, tetesan saat hover dan fokus, teks membesar dekat kursor, percikan dan status tekan, serta kilap saat navbar berpisah; dengan reduced motion penanda melompat langsung; menu HP tidak berubah (`js/nav-liquid.js`, `js/navbar.js`, `css/components.css`, `css/motion.css`, `DESIGN.md`, `docs/PRD.md`, `docs/DECISIONS.md`).
@@ -59,6 +60,7 @@ Aturan penulisan:
 - Belum ada.
 
 ### Catatan selisih dari mockup
+- 2026-12-02: Nilai spasi 14, 10, dan 6 px pada board Versi 4 diganti 16, 12, dan 8 px, ikon skill 30 menjadi 32 px (D-30, `docs/PRD.md` butir 57).
 - 2026-12-02: Logo dan penanda tanda tanya di lini masa tidak ada di board Versi 4 dan disetujui pemilik lewat mockup terpisah (D-29, `docs/PRD.md` butir 56). Animasi tanda tanya adalah satu-satunya gerak tanpa pemicu di situs.
 - 2026-12-01: Status tekan kartu Karya dan tautan teks tidak ada di board Versi 4 dan disetujui pemilik lewat mockup terpisah (D-28, `docs/PRD.md` butir 54). Belum diuji dengan sentuhan di perangkat sungguhan.
 - 2026-11-30: Butir 55 ditambahkan dan butir 54 diperbarui di `docs/PRD.md` bagian 5: penanda navbar cair berbeda dari board, dan status tekan kartu Karya serta tautan teks masih belum ada.

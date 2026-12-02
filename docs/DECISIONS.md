@@ -229,6 +229,14 @@ Format entri: ID, tanggal, status, keputusan, alasan, alternatif yang ditolak, s
 - **Konsekuensi:** Ada satu gerak tanpa pemicu di situs, pengecualian dari aturan gerak yang dicatat di `DESIGN.md` bagian 14, mati dengan reduced motion. Logo beresolusi kecil dan tidak boleh ditampilkan lebih besar dari sekarang. Tiga berkas gambar baru di `assets/`.
 - **Sumber:** percakapan 2026-12-02, `DESIGN.md` bagian 17, `docs/PRD.md` FR-07 dan butir 56.
 
+## D-30 Spasi pada kelipatan 4 px
+- **Tanggal dan status:** Diusulkan lewat audit skill unslop dan disetujui pemilik 2026-12-02 setelah melihat mockup sebelum dan sesudah, tema terang, gelap, desktop, dan HP.
+- **Keputusan:** Tujuh nilai spasi di Hero, kotak skill, dan lini masa dipindah ke kelipatan 4 px terdekat (daftar di `DESIGN.md` bagian 18). Ikon skill menjadi 32 px.
+- **Alasan:** Audit menemukan dua belas deklarasi spasi bernilai 6, 10, atau 14 px yang menyimpang dari irama 4 px, padahal bagian lain situs sudah konsisten.
+- **Alternatif yang tidak diambil:** Membiarkan semuanya karena beda hanya 2 px. Merapikan juga nilai navbar, ditolak karena menyangkut geometri kaca yang sudah disetujui dan tercatat.
+- **Konsekuensi:** Halaman bertambah tinggi 16 px di desktop dan 30 px di HP. Uji lama yang membandingkan piksel HP dengan versi sebelumnya akan menunjukkan selisih di blok emas Hero.
+- **Sumber:** percakapan 2026-12-02, `DESIGN.md` bagian 18, `docs/PRD.md` butir 57.
+
 ## Keputusan tertunda
 
 - **Tampilan HP dan responsif:** HP disetujui (D-20, 2026-11-24). Tablet dan lebar menengah belum dirancang (Q-18). Benang latar di bawah 1180 px mengikuti D-09 sampai ada keputusan.
