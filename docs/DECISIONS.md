@@ -1,6 +1,6 @@
 # Log Keputusan — Website Portofolio damas.my.id
 
-Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-11-24.
+Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-12-02.
 
 Dokumen ini mencatat keputusan penting beserta alasan dan alternatif yang ditolak. Tanggal berasal dari percakapan proyek. Alasan yang pemilik sendiri nyatakan ditulis apa adanya. Alasan yang berasal dari usulan Claude yang kemudian disetujui diberi tanda "(usulan Claude)". Bila alasan atau alternatif tidak pernah dicatat, ditulis "tidak tercatat" dan tidak dikarang. Pemilik bebas mengoreksi.
 
@@ -220,6 +220,14 @@ Format entri: ID, tanggal, status, keputusan, alasan, alternatif yang ditolak, s
 - **Alasan:** Menutup butir 54 di PRD: tampilan tekan belum berbeda dari hover, padahal aturan antislop mewajibkannya.
 - **Konsekuensi:** Aturan tekan kartu harus ditulis sesudah aturan hover di `css/components.css`. Aturan berlaku juga di HP, tetapi tampilannya lewat sentuhan belum diuji, dan di iPhone bisa tidak muncul tanpa pendengar `touchstart` (tidak ditambahkan).
 - **Sumber:** percakapan 2026-12-01, `DESIGN.md` bagian 12, `docs/PRD.md` butir 54.
+
+## D-29 Logo di lini masa dan penanda tanda tanya beranimasi
+- **Tanggal dan status:** Diusulkan pemilik 2026-12-02 dengan menyerahkan logo, disetujui pemilik pada hari yang sama setelah melihat mockup tema terang, gelap, HP, dan animasinya.
+- **Keputusan:** Angka di lingkaran penanda lini masa diganti logo SMKN 2 Klaten, SMPN 1 Klaten, dan ITSC. Penanda PTN, yang belum punya logo, memakai tanda tanya di cincin putus-putus yang berputar pelan dengan satu titik aksen mengorbit dan sapuan cahaya tiap 5 detik. Item aktif bercincin aksen dua kali tebal, bukan berisian aksen.
+- **Alasan:** Placeholder bernomor menunggu materi asli (FR-13), dan pemilik ingin penanda tujuan yang belum ada terlihat misterius dan profesional.
+- **Alternatif yang tidak diambil:** Pelat putih di belakang semua logo (butuh token baru dan terlalu terang di tema gelap). Menampilkan lingkaran kosong atau tulisan "PTN" saja. Animasi tanda tanya yang hanya berjalan saat hover (tidak terlihat di HP).
+- **Konsekuensi:** Ada satu gerak tanpa pemicu di situs, pengecualian dari aturan gerak yang dicatat di `DESIGN.md` bagian 14, mati dengan reduced motion. Logo beresolusi kecil dan tidak boleh ditampilkan lebih besar dari sekarang. Tiga berkas gambar baru di `assets/`.
+- **Sumber:** percakapan 2026-12-02, `DESIGN.md` bagian 17, `docs/PRD.md` FR-07 dan butir 56.
 
 ## Keputusan tertunda
 

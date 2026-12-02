@@ -1,6 +1,6 @@
 # DESIGN.md — Portofolio damas.my.id
 
-Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-12-01.
+Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-12-02.
 
 Catatan 2026-11-24: pemilik menyetujui board "Versi 4" (desktop) dan empat board HP. Versi 4 menggantikan Versi 3 sebagai sumber kebenaran. Pada hari yang sama pemilik menyetujui tiga perbaikan kontras di bagian 3.4 (board "Versi 4c"), yang kini sudah menjadi isi Versi 4 dan board HP.
 
@@ -82,7 +82,7 @@ Warna emas asli `#C9A24B` sebagai teks di atas `#FAF7F0` hanya 2,24:1. Itu sebab
 Ketiganya tercatat apa adanya. Pada 2026-11-24 pemilik meminta saya memilih opsi paling cocok, dan hasilnya ada di board "Versi 4c" (kanvas). Pemilik menyetujuinya pada hari yang sama. Situs asli dibangun dengan perbaikan ini (lihat `docs/PRD.md`, Q-05 sampai Q-07).
 
 Perbaikan yang disetujui (Versi 4c, kini sama dengan Versi 4):
-- **Lini masa (Q-05):** hanya lingkaran penanda dan garis rel yang diredupkan (opasitas 0,55). Semua teks tetap penuh, jadi teks sekunder `--mut` 6,62:1 di tema terang. Item aktif tetap ditandai lingkaran berisian aksen.
+- **Lini masa (Q-05):** hanya lingkaran penanda dan garis rel yang diredupkan (opasitas 0,55). Semua teks tetap penuh, jadi teks sekunder `--mut` 6,62:1 di tema terang. Item aktif ditandai cincin aksen `--accT` dua kali tebal, bukan lagi isian aksen berangka (potongan 4.13, bagian 17).
 - **Gradasi ITSC (Q-06):** di tema terang ujung `--i2` diubah dari `#C9A24B` (2,24:1) menjadi `#A07A22` (3,70:1, cukup untuk teks besar 3:1). `--i1` `#7A5813` tetap (6,07:1). Tema gelap tidak berubah.
 - **Navbar aktif (Q-07):** di tema terang penanda berisian tinta `--fg` (`#1B1A17`) dengan teks `--bg` (`#FAF7F0`), kontras 16,26:1. Tema gelap tetap isian perak. Di menu HP tema terang, baris aktif memakai isian aksen `#7A5813` dengan teks `--bg` (6,07:1) supaya berbeda dari baris Kontak yang berisian tinta. Ini selisih kecil dari rumusan "isian tinta" dan dicatat di `docs/PRD.md` bagian 5.
 
@@ -317,7 +317,7 @@ Elemen disembunyikan oleh gaya yang hanya aktif bila kelas `js` terpasang di aka
 | Logo "Hafids" | latar `--hover-wash` (Q-13, disetujui 2026-11-25) | wash yang sama, mengecil ke 0,96 | kontur 2 px | tidak ada |
 | Tombol tema | latar `--hover-wash`, ikon berputar 18 derajat (Q-13) | wash yang sama, mengecil ke 0,92 | kontur 2 px | tidak ada |
 | Kartu Karya | gambar naik 6 px (0,35 detik), garis bawah 3 px tumbuh di judul | gambar turun ke posisi awal dan mengecil ke 0,985, garis judul menjadi 7 px (D-28) | kontur 2 px | tidak ada |
-| Item lini masa | opasitas naik dari 0,55 ke 1 (bila tidak aktif) | tidak interaktif | tidak interaktif | tidak ada |
+| Item lini masa | opasitas naik dari 0,55 ke 1 (bila tidak aktif); cincin penanda, termasuk cincin tanda tanya, menegas ke `--fg` | tidak interaktif | tidak interaktif | tidak ada |
 | Kotak skill (tidak interaktif) | naik 3 px, garis tepi berubah ke warna ikon | tidak interaktif | tidak interaktif | tidak ada |
 | Latar kontur | sorotan kontur mengikuti kursor (bagian 9b) | tidak interaktif | tidak interaktif | tidak ada |
 | Nama "Hafids" di footer | sapuan cahaya kiri ke kanan (bagian 9c) | tidak interaktif | tidak interaktif | tidak ada |
@@ -337,6 +337,7 @@ Bila pengguna memilih kurangi gerak:
 - Tidak ada scroll animasi, perpindahan ke section langsung melompat. Di situs asli Lenis tidak dijalankan.
 - Benang tergambar penuh tanpa titik, tanpa animasi.
 - Tema berganti langsung tanpa lingkaran.
+- Penanda tanda tanya di lini masa diam: cincin tidak berputar dan tanda tanya tidak disapu cahaya (bagian 17).
 - Sapuan cahaya pada nama "Hafids" di footer tidak berjalan. Transisi pudar sorotan kontur dan angkat kotak skill dimatikan.
 
 Di board, preferensi dibaca saat pemuatan. Situs asli sebaiknya juga mendengarkan perubahan preferensi (`change`) sehingga pengguna yang mengubahnya saat halaman terbuka tetap dihormati. Tidak ada gerak yang berjalan lebih dari 5 detik, jadi tombol jeda tidak diperlukan.
@@ -352,8 +353,8 @@ Di board, preferensi dibaca saat pemuatan. Situs asli sebaiknya juga mendengarka
 | Latar grid atau titik | Tidak ada grid atau titik. Versi 4 menambah latar kontur topografi dengan alasan tertulis di bagian 9b (selaras dengan benang latar, diminta pemilik). |
 | Font default | Tidak dipakai. Big Shoulders Display dan Familjen Grotesk dipilih untuk karakter, bukan default. |
 | Ikon generik AI | Tidak ada. Ikon adalah ikon teknologi yang memang dipakai. |
-| Data karangan | Tidak ada. Foto, tangkapan layar, logo, dan proyek berikutnya adalah placeholder berlabel. |
-| Gerak tak berujung | Tidak ada. Semua gerak punya pemicu: penanda navbar bergerak karena scroll, hover, fokus, atau klik lalu berhenti, sorotan kontur mengikuti kursor, sapuan footer berjalan sekali saat terlihat dan sekali per hover. |
+| Data karangan | Tidak ada. Foto, tangkapan layar Damas Cell, dan proyek berikutnya adalah placeholder berlabel. Logo SMKN 2, SMPN 1, dan ITSC adalah materi asli dari pemilik (bagian 17). |
+| Gerak tak berujung | Satu pengecualian tertulis: penanda tanda tanya PTN di lini masa (bagian 17) bergerak terus tanpa pemicu, atas permintaan pemilik dan disetujui lewat mockup 2026-12-02. Alasannya: tujuan itu memang belum ada, dan gerak pelan di satu elemen 52 px menandai hal itu. Mati dengan reduced motion. Selain itu tidak ada. Semua gerak punya pemicu: penanda navbar bergerak karena scroll, hover, fokus, atau klik lalu berhenti, sorotan kontur mengikuti kursor, sapuan footer berjalan sekali saat terlihat dan sekali per hover. |
 | Kontrol tak berfungsi | Setiap tautan menuju tujuan nyata. Tautan Karya menuju https://damascell.vercel.app/. |
 | Palet melebihi batas | Dua tema, satu aksen per tema. Warna merek hanya pada ikon di kotak skill, dan sama di kedua tema kecuali tiga ikon tinta (bagian 5). |
 
@@ -422,3 +423,24 @@ PNG 1200 x 630, salinan persis mockup versi gelap yang dipilih pemilik: nama len
 ### 16.4 Warna bilah peramban
 
 `theme-color` terang `#FAF7F0` dan gelap `#151618` (sama dengan `--bg`), dipilih lewat `prefers-color-scheme`. Nilai ini mengikuti pengaturan sistem pengunjung, bukan tombol tema di situs.
+
+## 17. Lini masa: logo dan penanda tanda tanya (potongan 4.13, 2026-12-02, D-29)
+
+Angka di lingkaran penanda lini masa diganti logo asli yang diberikan pemilik. Lingkaran 52 px dan garis rel tidak berubah, jadi tata letak teks tidak bergeser.
+
+| Penanda | Isi | Berkas |
+|---|---|---|
+| Pendidikan 1, PTN | tanda tanya beranimasi (di bawah) | tidak ada berkas |
+| Pendidikan 2, SMKN 2 Klaten | logo tinggi 40 px, lebar mengikuti | `assets/logo-smkn2-klaten.png` (latar putih asli dibuang) |
+| Pendidikan 3, SMPN 1 Klaten | logo tinggi 40 px, lebar mengikuti | `assets/logo-smpn1-klaten.png` |
+| Pengalaman 1, ITSC | logo bundar 44 px | `assets/logo-itsc.png` (dipotong bundar dari kotak putih) |
+
+- Logo bersifat dekoratif (`alt=""`, penanda `aria-hidden`) karena nama lembaga sudah tertulis di sebelahnya.
+- Cincin penanda: 1 px `--fg` pada 55 persen. Item aktif (SMKN 2 dan ITSC): cincin `--accT` dua kali tebal, tebal tambahan lewat `box-shadow` sehingga isi tidak bergeser. Kontras `--accT` terhadap `--bg`: 6,07:1 (terang) dan 11,45:1 (gelap). Hover menegas cincin ke `--fg`. Tidak ada token baru.
+- Berkas logo berasal dari materi pemilik dan beresolusi kecil (156 px, dan 120 px tinggi). Cukup untuk tampil 40 sampai 44 px di layar 2x, tetapi tidak untuk ditampilkan lebih besar.
+
+**Penanda tanda tanya (PTN).** Tujuan yang belum ada ditandai tanda tanya huruf display 32 px di dalam cincin putus-putus:
+- Cincin putus-putus 1 px berputar satu putaran tiap 40 detik, linear, dengan satu titik `--accT` berdiameter 6 px yang mengorbit bersamanya.
+- Tanda tanya berwarna `--accT`. Tiap 5 detik pita `--fg` menyapu dari kiri ke kanan selama 2 detik, memakai pola yang sama dengan sapuan di footer (bagian 9c). Kontras glyph: `--accT` 6,07:1 dan puncak sapuan `--fg` 16,26:1 di tema terang, 11,45:1 dan 15,46:1 di tema gelap (teks besar, batas 3:1).
+- Reduced motion: cincin dan sapuan tidak berjalan, tanda tanya diam berwarna `--accT`. Mode warna paksa: tanda tanya memakai `CanvasText`.
+- Ini satu-satunya gerak tanpa pemicu di situs (pengecualian tertulis di bagian 14). Animasi hanya mengubah `transform` dan `background-position` pada satu elemen kecil.

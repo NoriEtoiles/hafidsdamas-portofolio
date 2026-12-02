@@ -44,8 +44,23 @@
   .project-title {
     transition: background-size 0.3s ease;
   }
-  .timeline-marker {
+  .timeline-marker,
+  .unknown-orbit {
     transition: border-color 0.25s ease;
+  }
+  /* Cincin berputar sangat pelan (40 detik), sapuan cahaya di tanda tanya tiap 5 detik (D-29) */
+  .unknown-orbit {
+    animation: unknown-orbit 40s linear infinite;
+  }
+  .unknown-mark {
+    animation: unknown-sweep 5s ease-in-out infinite;
+  }
+  @keyframes unknown-orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes unknown-sweep {
+    0%, 60% { background-position: 100% 0; }
+    100% { background-position: 0 0; }
   }
 }
 

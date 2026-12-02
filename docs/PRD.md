@@ -1,6 +1,6 @@
 # PRD — Website Portofolio damas.my.id
 
-Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-12-01.
+Status: draf, menunggu persetujuan pemilik. Diperbarui 2026-12-02.
 Pemilik: Hafids Damas Arya Sutha Ramadhan.
 Sumber kebenaran desain: board "Versi 4" (`project/v4.dc.html`) dan empat board HP, disetujui pemilik 2026-11-24, di https://claude.ai/artifact/R3aTqZWsbnFhEifaUp4zoX, dirinci di `DESIGN.md`. Perbaikan kontras Versi 4c disetujui 2026-11-24 dan sudah menjadi isi Versi 4 dan board HP. Board lain hanya riwayat. Repo kode: https://github.com/NoriEtoiles/hafidsdamas-portofolio.
 
@@ -106,8 +106,9 @@ Dicatat apa adanya agar tidak ada yang tersembunyi. Butir 1 sampai 6 disampaikan
 | 51 | Potongan 4.10: metadata, ikon, dan gambar bagikan (2026-11-29) | Tag meta, Open Graph, dan ikon tidak ada di board. Ikon memakai satu versi kaca terang tanpa varian skema gelap. Di tab terang, tile nyaris menyatu dengan latar (kaca terhadap tab sekitar 1,0 sampai 1,2:1) dan yang membawa identitas adalah huruf H. Pada 16 px di layar dengan kerapatan 1x, celah huruf H menjadi abu-abu dan kurang tajam. Ikon layar utama dibuat buram dan penuh, berbeda dari sumber `K.svg`. `theme-color` mengikuti pengaturan sistem, jadi bila pengunjung menimpa tema lewat tombol, warna bilah peramban bisa berbeda dari halaman. Deskripsi memakai teks Q-10 apa adanya. `twitter:card` menjadi `summary_large_image` (menggantikan `summary` di Q-10). | Belum diuji: ikon di tab peramban sungguhan, Safari, ikon di layar utama iOS, pratinjau tautan di aplikasi pesan atau media sosial, Lighthouse (NFR-04), dan semua alamat produksi setelah deploy. Alamat canonical dan gambar memakai `https://damas.my.id/` tanpa `www`; bila Vercel mengalihkan ke `www`, keputusan Q-14 harus diselaraskan. |
 | 52 | Vercel Web Analytics | Ditambahkan ke `<head>` lewat commit `4154d5b` (digabung di `79a2cf4`) dan dipertahankan atas permintaan pemilik 2026-11-29. Rumusan bagian 4.2 butir 5 (analitik di luar lingkup) dan NFR-07 (satu-satunya pihak ketiga adalah CDN pustaka) belum diubah, sehingga tidak lagi sesuai dengan situs. Skrip `/_vercel/insights/script.js` hanya disediakan Vercel, jadi di server lokal menghasilkan 404 di konsol. | Pemilik memutuskan apakah rumusan 4.2 dan NFR-07 diubah, dan memeriksa di produksi bahwa skrip termuat serta Web Analytics aktif di dasbor Vercel. |
 | 53 | Offset scroll menu HP | `DESIGN.md` bagian 15 menyebut offset 72 px saat tautan menu HP diketuk, sedangkan situs mendarat 88 px di bawah tepi atas (diukur di 390 px pada 2026-11-29, sama di `main` sebelum 4.10; `js/scroll.js` memakai 88 untuk semua lebar). | Tidak diubah di 4.10. Pemilik memilih: ubah situs menjadi 72 px, atau perbaiki dokumen menjadi 88 px. |
-| 54 | Status tekan (active) | Di desktop, kartu Karya dan tautan teks bergaris bawah tidak punya tampilan tekan yang berbeda dari hover (diukur 2026-11-29; waktu itu tertulis "belum ada" di `DESIGN.md` bagian 12). Bagian tautan navbar ditutup di potongan 4.11 (butir 55). | Ditutup 2026-12-01 di potongan 4.12 setelah pemilik menyetujui mockup (D-28). Klik yang sangat singkat (sekitar 0,1 detik) hanya memperlihatkan sebagian perubahan karena durasi transisinya sama dengan hover. Belum diuji: sentuhan di HP (alat uji tidak bisa memicu status tekan lewat sentuhan) dan peramban selain Chromium. Di iPhone status tekan bisa tidak muncul karena situs tidak memasang pendengar `touchstart`, dan penambahannya belum disetujui. |
+| 54 | Status tekan (active) | Di desktop, kartu Karya dan tautan teks bergaris bawah tidak punya tampilan tekan yang berbeda dari hover (diukur 2026-11-29; waktu itu tertulis "belum ada" di `DESIGN.md` bagian 12). Bagian tautan navbar ditutup di potongan 4.11 (butir 55). | Ditutup 2026-12-01 di potongan 4.12 setelah pemilik menyetujui mockup (D-28). Klik yang sangat singkat (sekitar 0,1 detik) hanya memperlihatkan sebagian perubahan karena durasi transisinya sama dengan hover. Pemilik memeriksa di laptop dan HP Android pada 2026-12-02 dan menyatakan berjalan baik. Belum diuji: iPhone dan peramban selain Chromium. Di iPhone status tekan bisa tidak muncul karena situs tidak memasang pendengar `touchstart`, dan penambahannya belum disetujui. |
 | 55 | Penanda navbar cair (potongan 4.11, 2026-11-30) | Tidak ada di board Versi 4, yang memakai penanda geser 0,5 detik. Disetujui pemilik lewat purwarupa (D-27). Hanya navbar desktop; menu HP tidak berubah. Dari video acuan, bentuk aktif yang menyatu ke rel samping tidak dipakai karena navbar situs mendatar. Setelah purwarupa disetujui ditambahkan tiga perbaikan yang tidak mengubah rupa yang disetujui: penanda mengikuti baris bila tautan membungkus, teks tautan tidak lagi tertinggal mengecil setelah tombol Enter, dan teks di menu HP tidak ikut membesar atau mengecil. Dalam mode warna paksa, tautan aktif hanya dibedakan oleh warna teks sistem, tanpa bentuk penanda (di `main` sebelumnya tidak dibedakan sama sekali). Garis kilap pil dan percikan pada pil memakai `color-mix()`, jadi peramban lama tidak menampilkannya. | Belum diuji: Safari, Firefox, mouse dan layar sentuh sungguhan, dan kelancaran di komputer lambat. Pemilik menilai rasa geraknya di pratinjau atau situs yang sudah tayang. Pada 2026-12-01 pemilik memeriksa situs tayang dan menyatakan perpindahan penanda dari Beranda ke Tentang serta tombol tema berjalan normal. |
+| 56 | Logo dan penanda tanda tanya di lini masa (potongan 4.13, 2026-12-02) | Tidak ada di board Versi 4, yang memakai lingkaran bernomor (butir 6). Disetujui pemilik lewat mockup (D-29). Angka diganti logo SMKN 2, SMPN 1, dan ITSC; PTN memakai tanda tanya beranimasi; item aktif bercincin aksen, bukan berisian. Animasi tanda tanya berjalan terus tanpa pemicu, satu-satunya pengecualian dari aturan gerak (`DESIGN.md` bagian 14). Berkas logo kecil (156 px dan 120 px tinggi) sehingga tidak boleh diperbesar. Dengan gerak berjalan, selisih piksel sangat kecil (maksimum 13 dari 765 per piksel) tampak di kata "Hafids" footer pada 1440 px tanpa JavaScript, tidak terlihat, dan hilang dengan reduced motion. | Belum diuji: Safari, Firefox, dan layar sentuh sungguhan. Pemilik menilai gerak tanda tanya di situs yang sudah tayang. |
 
 ## 6. Kebutuhan fungsional
 
@@ -195,8 +196,8 @@ Kriteria penerimaan:
 
 Kriteria penerimaan:
 - Dua kolom berdampingan: Pendidikan di kiri, Pengalaman di kanan. Isi pada bagian 8.4.
-- Item aktif tampil penuh, item lain diredupkan, dengan teks tetap memenuhi kontras 4,5:1 (Q-05).
-- Tidak ada logo karangan. Logo sekolah dan ITSC tetap placeholder sampai ada materi asli.
+- Item aktif tampil penuh, item lain diredupkan, dengan teks tetap memenuhi kontras 4,5:1 (Q-05). Item aktif ditandai cincin aksen (D-29).
+- Penanda tiap item berisi logo asli dari pemilik (SMKN 2 Klaten, SMPN 1 Klaten, ITSC). Penanda PTN berisi tanda tanya beranimasi karena tujuan itu belum ada (D-29, `DESIGN.md` bagian 17). Tidak ada logo karangan.
 - Data sesuai yang diverifikasi pemilik (Q-08).
 
 ### FR-08 Section Kontak dan footer [Wajib]
@@ -353,7 +354,7 @@ Pendidikan:
 Pengalaman:
 1. ITSC, "2024 – 2025", "Sekretaris 1", "Bersama ketua, menyusun dan menjalankan banyak program baru.", "Organisasi" (aktif).
 
-Catatan: nama sekolah, jurusan, dan tahun diverifikasi pemilik pada 2026-11-24 (Q-08).
+Catatan: nama sekolah, jurusan, dan tahun diverifikasi pemilik pada 2026-11-24 (Q-08). Logo diserahkan pemilik pada 2026-12-02.
 
 ### 8.5 Kontak (`#sec-contact`)
 - Kalimat: "Punya proyek, atau ingin sekadar mengobrol?"

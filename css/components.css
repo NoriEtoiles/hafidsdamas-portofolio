@@ -469,8 +469,9 @@
   flex-direction: column;
   align-items: center;
 }
-/* Hanya lingkaran dan garis rel yang diredupkan (Q-05). Teks tetap penuh, termasuk angka di lingkaran. */
+/* Hanya lingkaran dan garis rel yang diredupkan (Q-05). Logo di dalam lingkaran tetap penuh. */
 .timeline-marker {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -478,15 +479,64 @@
   height: 52px;
   border: 1px solid color-mix(in srgb, var(--fg) 55%, transparent);
   border-radius: 50%;
-  font-weight: 600;
 }
 .timeline-item:hover .timeline-marker {
   border-color: var(--fg);
 }
+/* Item aktif: cincin aksen dua kali tebal. Tebal tambahan lewat bayangan supaya isi tidak bergeser (D-29). */
 .timeline-item.is-current .timeline-marker {
+  border-color: var(--accT);
+  box-shadow: 0 0 0 1px var(--accT);
+}
+/* Logo sekolah dan organisasi (D-29). Logo bundar mengisi lingkaran, logo lain diberi ruang di dalamnya. */
+.timeline-logo {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+.timeline-logo-round {
+  width: 44px;
+  height: 44px;
+}
+/* Penanda "?" untuk tujuan yang belum ada: cincin putus-putus dengan satu titik aksen mengorbit, tanda tanya bersapuan cahaya (D-29) */
+.timeline-marker-unknown {
   border-color: transparent;
-  background: var(--acc);
-  color: var(--onacc);
+}
+.timeline-item:hover .timeline-marker-unknown {
+  border-color: transparent;
+}
+.unknown-orbit {
+  position: absolute;
+  inset: -1px;
+  border: 1px dashed color-mix(in srgb, var(--fg) 55%, transparent);
+  border-radius: 50%;
+}
+.timeline-item:hover .unknown-orbit {
+  border-color: var(--fg);
+}
+.unknown-orbit::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accT);
+}
+.unknown-mark {
+  font-size: 32px;
+  line-height: 1;
+  /* Pita terang selebar sepertiga tersembunyi di luar kotak; hanya animasi yang menggesernya ke atas huruf */
+  background: linear-gradient(105deg, var(--accT) 0 42%, var(--fg) 50%, var(--accT) 58% 100%) 0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@media (forced-colors: active) {
+  .unknown-mark {
+    color: CanvasText;
+  }
 }
 .timeline-line {
   flex-grow: 1;
